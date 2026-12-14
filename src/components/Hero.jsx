@@ -13,10 +13,10 @@ const words = [
 ]
 
 const stats = [
-  { v: '~9,700', l: 'Lines across 3 projects' },
-  { v: '76', l: 'Automated test cases' },
   { v: '3', l: 'Shipped applications' },
   { v: 'CI', l: 'Builds on every push' },
+  { v: 'RTL', l: 'Arabic interfaces' },
+  { v: '0', l: 'Network calls' },
 ]
 
 const chips = [
@@ -229,9 +229,9 @@ export default function Hero() {
                   </span>
                 </div>
                 <div className="bg-[#070c16]/90 px-2 py-3 text-center">
-                  <span className="display block text-2xl text-white">76</span>
+                  <span className="display block text-2xl text-white">TS</span>
                   <span className="mono block text-[8px] uppercase tracking-[0.14em] text-slate-500">
-                    {t('Tests')}
+                    {t('Pure functions')}
                   </span>
                 </div>
                 <div className="bg-[#070c16]/90 px-2 py-3 text-center">

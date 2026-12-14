@@ -12,8 +12,8 @@ export const contentTranslations = {
     'The persistence tests inject a storage driver that fails on demand, then assert that a write error surfaces in the UI and leaves the previous save intact. Recovery is a tested behaviour, not an assumption.':
       'تستخدم اختبارات الحفظ وسيط تخزين يمكن تعطيله عمدًا، ثم تتحقق من ظهور خطأ الكتابة في الواجهة وبقاء الحفظ السابق سليمًا. التعافي سلوك مختبَر، لا افتراض.',
     'Logic kept out of the UI': 'إبقاء المنطق بعيدًا عن الواجهة',
-    'The 690-line data module in the POS system imports no UI library at all, and the 509-line rules engine in Solo Life imports no React. Both are callable and verifiable without rendering a single pixel.':
-      'لا يستورد ملف البيانات المكوّن من 690 سطرًا في نظام نقاط البيع أي مكتبة واجهات، ولا يستورد محرك قواعد Solo Life المكوّن من 509 أسطر React. يمكن تشغيل كليهما والتحقق منهما دون عرض أي عنصر على الشاشة.',
+    'The POS data module imports no UI library at all, and the Solo Life rules engine imports no React. Both are callable and verifiable without rendering a single pixel.':
+      'لا يستورد ملف بيانات نظام نقاط البيع أي مكتبة واجهات، ولا يستورد محرك قواعد Solo Life React. يمكن تشغيل كليهما والتحقق منهما دون عرض أي عنصر على الشاشة.',
     'Decisions recorded, including rejections': 'توثيق القرارات، حتى الخيارات المرفوضة',
     'Project notes cover architecture choices that were considered and declined — why SQLite was not used in the desktop app, why cloud sync was rejected on privacy grounds — and they list known defects rather than hiding them.':
       'توثّق ملاحظات المشاريع الخيارات المعمارية التي دُرست ورُفضت: سبب عدم استخدام SQLite في تطبيق سطح المكتب، ورفض المزامنة السحابية حفاظًا على الخصوصية. كما تسجل العيوب المعروفة بدل إخفائها.',
@@ -48,8 +48,8 @@ export const contentTranslations = {
     'The persistence tests inject a storage driver that fails on demand, then assert that a write error surfaces in the UI and leaves the previous save intact. Recovery is a tested behaviour, not an assumption.':
       'Les tests de persistance injectent un pilote de stockage qui échoue sur demande, puis vérifient que l’erreur apparaît dans l’interface et que la sauvegarde précédente reste intacte. La récupération est testée, pas supposée.',
     'Logic kept out of the UI': 'Séparer la logique de l’interface',
-    'The 690-line data module in the POS system imports no UI library at all, and the 509-line rules engine in Solo Life imports no React. Both are callable and verifiable without rendering a single pixel.':
-      'Le module de données de 690 lignes du point de vente n’importe aucune bibliothèque d’interface ; le moteur de règles de Solo Life, fort de 509 lignes, n’importe pas React. Tous deux se testent sans afficher le moindre pixel.',
+    'The POS data module imports no UI library at all, and the Solo Life rules engine imports no React. Both are callable and verifiable without rendering a single pixel.':
+      'Le module de données du point de vente n’importe aucune bibliothèque d’interface ; le moteur de règles de Solo Life, n’importe pas React. Tous deux se testent sans afficher le moindre pixel.',
     'Decisions recorded, including rejections': 'Documenter les choix, même ceux écartés',
     'Project notes cover architecture choices that were considered and declined — why SQLite was not used in the desktop app, why cloud sync was rejected on privacy grounds — and they list known defects rather than hiding them.':
       'Les notes détaillent les choix d’architecture étudiés puis écartés : pourquoi SQLite n’a pas été retenu pour l’application desktop et pourquoi la synchronisation cloud a été refusée pour protéger la vie privée. Les défauts connus y sont aussi consignés.',
@@ -84,8 +84,8 @@ export const contentTranslations = {
     'The persistence tests inject a storage driver that fails on demand, then assert that a write error surfaces in the UI and leaves the previous save intact. Recovery is a tested behaviour, not an assumption.':
       '保存テストでは意図的に失敗するストレージドライバーを使い、書き込みエラーが画面に表示され、以前の保存データが保持されることを確認します。復旧は仮定ではなく、検証済みの動作です。',
     'Logic kept out of the UI': '画面と業務ロジックを分離',
-    'The 690-line data module in the POS system imports no UI library at all, and the 509-line rules engine in Solo Life imports no React. Both are callable and verifiable without rendering a single pixel.':
-      'POSの690行のデータモジュールはUIライブラリを一切読み込まず、Solo Lifeの509行のルールエンジンもReactに依存しません。どちらも画面を描画せずに実行・検証できます。',
+    'The POS data module imports no UI library at all, and the Solo Life rules engine imports no React. Both are callable and verifiable without rendering a single pixel.':
+      'POSのデータモジュールはUIライブラリを一切読み込まず、Solo LifeのルールエンジンもReactに依存しません。どちらも画面を描画せずに実行・検証できます。',
     'Decisions recorded, including rejections': '採用しなかった選択肢も記録',
     'Project notes cover architecture choices that were considered and declined — why SQLite was not used in the desktop app, why cloud sync was rejected on privacy grounds — and they list known defects rather than hiding them.':
       'プロジェクトの記録には、デスクトップアプリでSQLiteを採用しなかった理由や、プライバシー上の理由でクラウド同期を見送った経緯など、検討後に却下した設計判断も記載しています。既知の不具合も隠さず列挙します。',

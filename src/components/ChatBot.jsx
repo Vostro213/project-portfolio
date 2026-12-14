@@ -15,17 +15,17 @@ const knowledge = [
   },
   {
     keywords: ['solo life', 'tauri', 'desktop', 'native', 'app', 'application', 'habit', 'tracker', 'rpg', 'xp', 'game'],
-    a: 'Solo Life is an offline-first habit tracker built with Tauri 2, React 19 and TypeScript. Its XP and rank progression engine is 509 lines of pure functions with no React imports, so the whole ruleset is testable in plain Node. It ships as real NSIS and MSI installers, needs no network at all, and locks down its Content Security Policy.',
+    a: 'Solo Life is an offline-first habit tracker built with Tauri 2, React 19 and TypeScript. Its XP and rank progression engine is built from pure functions with no React imports, so the whole ruleset is testable in plain Node. It ships as real NSIS and MSI installers, needs no network at all, and locks down its Content Security Policy.',
     suggestions: ['How many tests cover it?', 'Why did he reject SQLite?', 'What else has he built?'],
   },
   {
     keywords: ['pos', 'retail', 'shop', 'store', 'invoice', 'receipt', 'thermal', 'cashier', 'sales', 'debt', 'credit', 'ledger', 'stock', 'inventory', 'sqlite', 'python', 'pyside', 'flet', 'pyinstaller'],
-    a: 'A Python point-of-sale system built for the Algerian market, written right-to-left in Arabic. It covers the product catalogue, cash and credit sales, a debt collection ledger, stock control and profit reporting. Its 690-line data layer has 38 functions and zero UI imports. It generates QR-verified A4 invoices and prints thermal receipts through raw ESC/POS commands over ctypes. Packaged as a 59MB standalone executable.',
+    a: 'A Python point-of-sale system built for the Algerian market, written right-to-left in Arabic. It covers the product catalogue, cash and credit sales, a debt collection ledger, stock control and profit reporting. Its data layer has 38 functions and imports no UI library. It generates QR-verified A4 invoices and prints thermal receipts through raw ESC/POS commands over ctypes. Packaged as a 59MB standalone executable.',
     suggestions: ['How is the database designed?', 'Why snapshot the purchase cost?', 'What else has he built?'],
   },
   {
     keywords: ['tests', 'testing', 'test', 'coverage', 'qa', 'assert', 'verify', 'bug', 'bugs', 'crash', 'broken', 'quality'],
-    a: 'Solo Life has 76 test cases written directly on node:assert/strict — no Jest, no Vitest, no test framework at all. The runner executes TypeScript directly in Node through a custom resolver hook, so the full suite finishes in under a second and adds nothing to the shipped bundle. The persistence tests inject a storage driver that fails on demand, proving a save error surfaces in the UI without destroying the previous good save.',
+    a: 'Solo Life’s rules engine is covered by cases written directly on node:assert/strict — no Jest, no Vitest, no test framework at all. The runner executes TypeScript directly in Node through a custom resolver hook, so the full suite finishes in under a second and adds nothing to the shipped bundle. The persistence tests inject a storage driver that fails on demand, proving a save error surfaces in the UI without destroying the previous good save.',
     suggestions: ['What about his own website?', 'Show me the projects'],
   },
   {
@@ -90,12 +90,12 @@ const knowledge = [
   },
   {
     keywords: ['best', 'strongest', 'favorite', 'proud', 'favourite', 'highlight', 'recommend', 'impressive'],
-    a: "He'd probably say Solo Life. It's the most complete piece of engineering: a native desktop app with its own test harness, a strict content security policy, self-hosted fonts, save-corruption recovery, and 4037 lines of Arabic technical documentation — including a self-audit section listing the bugs he knows about and hasn't fixed yet.",
+    a: "He'd probably say Solo Life. It's the most complete piece of engineering: a native desktop app with its own test harness, a strict content security policy, self-hosted fonts, save-corruption recovery, and a self-audit section listing the bugs he knows about and hasn't fixed yet.",
     suggestions: ['Tell me about the POS system', 'How do you contact him?'],
   },
   {
     keywords: ['demo', 'live demo', 'screenshot', 'video', 'install', 'installer', 'download', 'try', 'source', 'repository', 'repo', 'github', 'code'],
-    a: 'Source repositories are private for now, pending cleanup of unused files and generated artifacts. Screenshots and installers are available on request — the contact form goes straight to his inbox.',
+    a: 'Source repositories are private for now. Each project card has reserved proof slots for screenshots, a short demo, public code and usage numbers. The contact form goes straight to his inbox.',
     suggestions: ['How do you contact him?', 'Show me the projects'],
   },
 ]

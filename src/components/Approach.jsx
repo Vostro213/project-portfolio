@@ -18,7 +18,7 @@ const principles = [
     icon: 'fas fa-layer-group',
     title: 'Logic kept out of the UI',
     body:
-      'The 690-line data module in the POS system imports no UI library at all, and the 509-line rules engine in Solo Life imports no React. Both are callable and verifiable without rendering a single pixel.',
+      'The POS data module imports no UI library at all, and the Solo Life rules engine imports no React. Both are callable and verifiable without rendering a single pixel.',
   },
   {
     icon: 'fas fa-diagram-project',

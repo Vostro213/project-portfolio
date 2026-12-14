@@ -34,7 +34,7 @@ const columns = [
     title: 'Engineering',
     icon: 'fas fa-shield-alt',
     items: [
-      'Automated testing — 76 cases, no framework',
+      'Automated testing, no framework',
       'Fault injection in the test harness',
       'Pure-function rules engines',
       'Layered data access, UI-independent',
@@ -61,7 +61,7 @@ const columns = [
 ]
 
 const rowOne = ['REACT', 'TAURI', 'TYPESCRIPT', 'PYTHON', 'SQLITE', 'RUST']
-const rowTwo = ['CLEAN ARCHITECTURE', '76 TESTS', 'CI / CD', 'RTL ARABIC', 'SHIP IT', 'NO SHORTCUTS']
+const rowTwo = ['CLEAN ARCHITECTURE', 'TEST HARNESS', 'CI / CD', 'RTL ARABIC', 'SHIP IT', 'NO SHORTCUTS']
 
 function MarqueeRow({ words, reverse = false, duration = '42s' }) {
   const doubled = [...words, ...words]

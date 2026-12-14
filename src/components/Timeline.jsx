@@ -29,7 +29,7 @@ const items = [
     year: '2025',
     title: 'Solo Life — Desktop App',
     org: 'Tauri 2 · React 19 · TypeScript',
-    desc: 'Shipped an offline-first habit tracker with its own XP and rank progression engine, 76 automated tests and native Windows installers.',
+    desc: 'Shipped an offline-first habit tracker with its own XP and rank progression engine and native Windows installers.',
     icon: 'fas fa-desktop',
   },
   {
