@@ -1,93 +1,91 @@
-import { useState, useEffect } from 'react'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
-import Approach from './components/Approach'
-import Projects from './components/Projects'
-import Contact from './components/Contact'
-import Timeline from './components/Timeline'
-import Footer from './components/Footer'
-import ScrollToTop from './components/ScrollToTop'
-import ChatBot from './components/ChatBot'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import Hero from './components/Hero.jsx'
+import About from './components/About.jsx'
+import Timeline from './components/Timeline.jsx'
+import Skills from './components/Skills.jsx'
+import Approach from './components/Approach.jsx'
+import Projects from './components/Projects.jsx'
+import Contact from './components/Contact.jsx'
+import Footer from './components/Footer.jsx'
+import ChatBot from './components/ChatBot.jsx'
+import ScrollToTop from './components/ScrollToTop.jsx'
+import CinematicLayer from './components/CinematicLayer.jsx'
+import SiteHeader from './components/SiteHeader.jsx'
+import StorySequence from './components/StorySequence.jsx'
+import WebNotes from './components/WebNotes.jsx'
+import IntroOverlay from './components/IntroOverlay.jsx'
+import { PreferencesProvider } from './lib/preferences.jsx'
+import { usePreferences } from './lib/preferencesContext.js'
+import { getLenis } from './lib/scroll'
 
-const SECTION_ORDER = ['home', 'about', 'timeline', 'skills', 'approach', 'projects', 'contact']
+function jumpToTop() {
+  const lenis = getLenis()
+  if (lenis) {
+    lenis.scrollTo(0, { immediate: true })
+    return
+  }
+  window.scrollTo(0, 0)
+}
 
-function sectionFromHash() {
-  const hash = window.location.hash.replace('#', '')
-  return SECTION_ORDER.includes(hash) ? hash : 'home'
+function Portfolio() {
+  const [contactPage, setContactPage] = useState(() => window.location.hash === '#/contact')
+  const { theme } = usePreferences()
+
+  useLayoutEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setContactPage(window.location.hash === '#/contact')
+      jumpToTop()
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  const routeKey = contactPage ? 'contact' : 'portfolio'
+
+  return (
+    <div className="shell" data-theme={theme}>
+      <CinematicLayer key={`cinema-${routeKey}`} />
+
+      <SiteHeader contactPage={contactPage} />
+
+      <main key={routeKey} className="relative">
+        {contactPage ? (
+          <Contact />
+        ) : (
+          <>
+            <Hero />
+            <WebNotes />
+            <StorySequence />
+            <About />
+            <Timeline />
+            <Skills />
+            <Approach />
+            <Projects />
+          </>
+        )}
+      </main>
+
+      <Footer contactPage={contactPage} />
+      <ChatBot />
+      <ScrollToTop />
+    </div>
+  )
 }
 
 export default function App() {
-  const [section, setSection] = useState(sectionFromHash)
-  const [loading, setLoading] = useState(true)
-  const [online, setOnline] = useState(navigator.onLine)
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 600)
-    return () => clearTimeout(timer)
-  }, [])
-
-  useEffect(() => {
-    const goOnline = () => setOnline(true)
-    const goOffline = () => setOnline(false)
-    window.addEventListener('online', goOnline)
-    window.addEventListener('offline', goOffline)
-    return () => {
-      window.removeEventListener('online', goOnline)
-      window.removeEventListener('offline', goOffline)
-    }
-  }, [])
-
-  useEffect(() => {
-    const onHashChange = () => setSection(sectionFromHash())
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
-  }, [])
-
-  const sections = {
-    home: Hero,
-    about: About,
-    timeline: Timeline,
-    skills: Skills,
-    approach: Approach,
-    projects: Projects,
-    contact: Contact,
-  }
-
-  const navigate = (key) => {
-    setSection(key)
-    if (window.location.hash !== `#${key}`) {
-      window.history.replaceState(null, '', `#${key}`)
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const SectionComponent = sections[section]
-
-  if (loading) {
-    return (
-      <div className="loader">
-        <div className="loader-ring"></div>
-      </div>
-    )
-  }
-
   return (
-    <>
-      <div className="grid-texture"></div>
-      {!online && (
-        <div className="offline-banner">
-          <i className="fas fa-wifi-slash"></i> You are offline - some features may not work
-        </div>
-      )}
-      <Navbar active={section} onNavigate={navigate} />
-      <main className="main-content" key={section}>
-        <SectionComponent onNavigate={navigate} />
-      </main>
-      <Footer />
-      <ChatBot />
-      <ScrollToTop />
-    </>
+    <PreferencesProvider>
+      <>
+        <IntroOverlay />
+        <Portfolio />
+      </>
+    </PreferencesProvider>
   )
 }

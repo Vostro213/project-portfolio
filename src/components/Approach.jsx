@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import SectionTitle from './SectionTitle.jsx'
+import { usePreferences } from '../lib/preferencesContext.js'
 
 const principles = [
   {
@@ -40,46 +41,59 @@ const principles = [
 ]
 
 export default function Approach() {
-  const [visible, setVisible] = useState(false)
-  const ref = useRef(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.12 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+  const { t } = usePreferences()
 
   return (
-    <section className="approach" id="approach" ref={ref}>
-      <div className="wrap">
-        <div className="section-head">
-          <span className="section-num">04</span>
-          <h2 className="section-title">How I Build</h2>
-          <span className="section-jp">開発方針</span>
-        </div>
+    <section id="approach" data-tint="amber" className="section">
+      <div className="container-x">
+        <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+          <div className="h-fit lg:sticky lg:top-24">
+            <SectionTitle number="04 — Approach" title="How I build" subtitle="Engineering principles" />
 
-        <div className="approach-grid">
-          {principles.map((p, i) => (
-            <article
-              className={`approach-card ${visible ? 'visible' : ''}`}
-              key={p.title}
-              style={{ transitionDelay: `${i * 90}ms` }}
-            >
-              <i className={p.icon}></i>
-              <h3>{p.title}</h3>
-              <p>{p.body}</p>
-            </article>
-          ))}
+            <div className="space-y-4 font-inter text-[14px] leading-relaxed text-slate-400">
+              <p>
+                {t('I care less about how a demo looks on day one and more about whether it still works six months later. These are the rules I keep coming back to.')}
+              </p>
+              <p className="text-slate-500">
+                {t('Some of them cost extra effort upfront. All of them make the next change cheaper.')}
+              </p>
+            </div>
+
+            <div className="mono mt-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[9px] uppercase tracking-[0.22em] text-slate-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.9)]" />
+              {t('Six principles · no shortcuts')}
+            </div>
+          </div>
+
+          <div className="space-y-3.5">
+            {principles.map((principle, index) => (
+              <article
+                key={principle.title}
+                data-reveal="up"
+                data-reveal-delay={String(index * 0.04)}
+                className="principle-card group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 transition-colors duration-500 hover:border-amber-300/30 md:p-6"
+              >
+                <div className="flex items-start gap-4 md:gap-5">
+                  <span className="display mt-0.5 flex-none text-2xl leading-none text-outline-cyan md:text-3xl">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-amber-300/20 bg-amber-300/[0.07] text-[11px] text-amber-200 transition-colors duration-500 group-hover:text-white">
+                        <i className={`${principle.icon}`} aria-hidden="true" />
+                      </span>
+                      <h3 className="h-section text-[15px] leading-snug text-white md:text-base">
+                        {t(principle.title)}
+                      </h3>
+                    </div>
+                    <p className="mt-3 font-inter text-[13px] leading-relaxed text-slate-400">
+                      {t(principle.body)}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

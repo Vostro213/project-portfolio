@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import SectionTitle from './SectionTitle.jsx'
+import { usePreferences } from '../lib/preferencesContext.js'
 
 const columns = [
   {
@@ -59,58 +60,81 @@ const columns = [
   },
 ]
 
+const rowOne = ['REACT', 'TAURI', 'TYPESCRIPT', 'PYTHON', 'SQLITE', 'RUST']
+const rowTwo = ['CLEAN ARCHITECTURE', '76 TESTS', 'CI / CD', 'RTL ARABIC', 'SHIP IT', 'NO SHORTCUTS']
+
+function MarqueeRow({ words, reverse = false, duration = '42s' }) {
+  const doubled = [...words, ...words]
+  return (
+    <div className={`marquee ${reverse ? 'marquee--reverse' : ''}`} aria-hidden="true">
+      <div className="marquee__track" style={{ '--marquee-duration': duration }}>
+        {doubled.map((word, index) => (
+          <span
+            key={`${word}-${index}`}
+            className={`marquee__item ${index % 2 === 1 ? 'marquee__item--fill' : ''}`}
+          >
+            {word}
+            <span className="marquee__dot" />
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function Skills() {
-  const [visible, setVisible] = useState(false)
-  const [revealed, setRevealed] = useState({})
-  const ref = useRef(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.15 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (!visible) return
-    columns.forEach((_, i) => {
-      setTimeout(() => {
-        setRevealed(prev => ({ ...prev, [i]: true }))
-      }, i * 120)
-    })
-  }, [visible])
+  const { t } = usePreferences()
 
   return (
-    <section className="skills" id="skills" ref={ref}>
-      <div className="wrap">
-        <div className="section-head">
-          <span className="section-num">03</span>
-          <h2 className="section-title">Skills</h2>
-          <span className="section-jp">技術スタック</span>
-        </div>
-        <div className="skill-cols">
-          {columns.map((col, i) => (
-            <div
-              className={`skill-col skill-col-enter ${revealed[i] ? 'visible' : ''}`}
-              key={col.title}
-              style={{ transitionDelay: `${i * 100}ms` }}
+    <section id="skills" data-tint="cyan" className="section overflow-hidden">
+      <div className="container-x">
+        <SectionTitle number="03 — Stack" title="Skills" subtitle="Tools & technologies" />
+      </div>
+
+      <div className="mt-2 space-y-2 md:space-y-3">
+        <MarqueeRow words={rowOne} duration="46s" />
+        <MarqueeRow words={rowTwo} reverse duration="58s" />
+      </div>
+
+      <div className="container-x mt-12 md:mt-16">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {columns.map((column, index) => (
+            <article
+              key={column.title}
+              data-reveal="scale"
+              data-reveal-delay={String(index * 0.07)}
+              data-tilt="5"
+              className="skill-card card-glass group relative overflow-hidden p-6"
             >
-              <h3><i className={col.icon}></i>{col.title}</h3>
-              <ul>
-                {col.items.map(item => (
-                  <li key={item}>{item}</li>
+              <div className="flex items-center justify-between">
+                <span className="mono text-[9px] uppercase tracking-[0.24em] text-cyan-300/60">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/25 bg-cyan-400/10 text-cyan-300 transition-colors duration-500 group-hover:bg-cyan-400/20 group-hover:text-white">
+                  <i className={`${column.icon} text-[13px]`} aria-hidden="true" />
+                </span>
+              </div>
+
+              <h3 className="h-section mt-6 text-lg text-white">{t(column.title)}</h3>
+              <span className="mt-3 block h-px w-12 bg-gradient-to-r from-cyan-400/70 to-transparent" />
+
+              <ul className="mt-5 space-y-2.5">
+                {column.items.map(item => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 font-inter text-[12px] leading-relaxed text-slate-400"
+                  >
+                    <span className="mt-[7px] h-1 w-1 flex-none rounded-full bg-cyan-400/70" />
+                    <span>{t(item)}</span>
+                  </li>
                 ))}
               </ul>
-            </div>
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl transition-opacity duration-500 group-hover:opacity-100 opacity-50"
+              />
+            </article>
           ))}
         </div>
       </div>

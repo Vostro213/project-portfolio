@@ -1,28 +1,30 @@
 import { useEffect, useState } from 'react'
+import { scrollToTop } from '../lib/scroll'
+import { usePreferences } from '../lib/preferencesContext.js'
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false)
+  const { t } = usePreferences()
 
   useEffect(() => {
     const handleScroll = () => {
-      setVisible(document.documentElement.scrollTop > 20)
+      setVisible(window.scrollY > 320)
     }
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
 
   return (
     <button
       id="scrollToTopBtn"
+      type="button"
       onClick={scrollToTop}
-      style={{ display: visible ? 'block' : 'none' }}
-      title="Go to top"
+      className={visible ? 'is-visible' : ''}
+      aria-label={t('home')}
+      title={t('home')}
     >
-      <i className="fas fa-arrow-up"></i>
+      <i className="fas fa-arrow-up" aria-hidden="true" />
     </button>
   )
 }

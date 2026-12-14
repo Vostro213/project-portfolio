@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import SectionTitle from './SectionTitle.jsx'
+import { usePreferences } from '../lib/preferencesContext.js'
 
 const facts = [
   { k: 'Based in', v: 'Sidi Bel Abbès, Algeria' },
@@ -25,97 +26,141 @@ const strengths = [
   'CI that refuses to ship a broken build',
 ]
 
-export default function About() {
-  const [revealed, setRevealed] = useState(false)
-  const ref = useRef(null)
+const cvHref = `${import.meta.env.BASE_URL}Ishak-Cv-Professional.pdf`
 
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.2 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+export default function About() {
+  const { t } = usePreferences()
 
   return (
-    <section className="about" id="about">
-      <div className="wrap" ref={ref}>
-        <div className="section-head">
-          <span className="section-num">01</span>
-          <h2 className="section-title">About</h2>
-          <span className="section-jp">自己紹介</span>
-        </div>
+    <section id="about" data-tint="cyan" className="section">
+      <div className="container-x">
+        <SectionTitle number="01 — About" title="About Me" subtitle="The person behind the work" />
 
-        <div className="about-grid">
-          <div>
-            <p>
-              I build complete applications rather than demos — <strong>native desktop programs that
-              install on Windows, and web systems with a real database behind them</strong>. My
-              recent work is a Tauri and React habit tracker with its own progression engine, and a
-              Python point-of-sale system handling cash sales, credit ledgers, invoices and stock
-              control for a shop.
-            </p>
-            <p>
-              The part I care about most is the part most portfolios skip: whether the thing still
-              works six months later. That means keeping business logic out of the view layer,
-              testing it without a heavyweight framework, and writing down the decisions I made
-              along the way. I hold a Degree in Computer Science from{' '}
-              <a href="https://www.univ-sba.dz/en/home-new/" target="_blank" rel="noreferrer">
-                Université Djillali Liabès
+        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
+          <aside className="h-fit lg:sticky lg:top-24">
+            <div className="card-glass p-6 md:p-8" data-reveal="scale">
+              <div className="flex items-center gap-4">
+                <span className="flex h-16 w-16 flex-none items-center justify-center rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-cyan-500/20 to-violet-500/20">
+                  <span className="display text-2xl text-gradient">SI</span>
+                </span>
+                <div>
+                  <p className="display text-xl text-white">Saim Ishak</p>
+                  <p className="mono mt-1 text-[9px] uppercase tracking-[0.2em] text-cyan-300/80">
+                    {t('fullStack')}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 font-inter text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+                {t('availableForWork')}
+              </p>
+
+              <dl className="mt-7 divide-y divide-white/[0.06]">
+                {facts.map(fact => (
+                  <div key={fact.k} className="flex items-start justify-between gap-4 py-3">
+                    <dt className="mono flex-none text-[9px] uppercase tracking-[0.16em] text-slate-500">
+                      {t(fact.k)}
+                    </dt>
+                    <dd className="text-right font-inter text-[12px] leading-relaxed text-slate-300">
+                      {t(fact.v)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <a
+                href={cvHref}
+                download
+                data-magnetic="0.14"
+                className="btn-pill mt-7 w-full"
+              >
+                <i aria-hidden="true" className="fas fa-download text-[10px]" />
+                <span>{t('downloadCV')}</span>
               </a>
-              . I am open to <strong>remote work</strong> and to relocating for the right role.
-            </p>
-            <blockquote className="quote">
-              &ldquo;Finish the job. Ship it, then keep it working.&rdquo;
-            </blockquote>
-          </div>
-          <ul className="facts">
-            {facts.map(f => (
-              <li key={f.k}>
-                <span>{f.k}</span>
-                <span>{f.v}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+            </div>
+          </aside>
 
-        <div className="about-extras">
-          <div className="extra-card certificates">
-            <h3><i className="fas fa-certificate"></i> Certificates</h3>
-            <ul>
-              {certs.map((c, i) => (
-                <li
-                  key={c.label}
-                  style={{
-                    opacity: revealed ? 1 : 0,
-                    transform: revealed ? 'translateX(0)' : 'translateX(-16px)',
-                    transition: `opacity 0.6s var(--ease-smooth) ${i * 0.08}s, transform 0.6s var(--ease-smooth) ${i * 0.08}s`,
-                  }}
+          <div>
+            <div className="space-y-5 text-[15px] leading-relaxed text-slate-400" data-reveal>
+              <p>{t('aboutOverview')}</p>
+              <p>
+                {t('aboutDetailBefore')}{' '}
+                <a
+                  href="https://www.univ-sba.dz/en/home-new/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-cyan-300 underline decoration-cyan-400/40 underline-offset-4 transition-colors hover:text-white"
                 >
-                  <i className={c.icon}></i>
-                  <span>{c.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="extra-card">
-            <h3><i className="fas fa-handshake"></i> What I bring to a team</h3>
-            <p style={{ color: 'var(--ink-soft)', fontSize: '0.92rem', marginBottom: '12px' }}>
-              Generalises to any client — reliability, stated plainly.
-            </p>
-            <ul>
-              {strengths.map(s => (
-                <li key={s}><i className="fas fa-check"></i>{s}</li>
-              ))}
-            </ul>
+                  Université Djillali Liabès
+                </a>
+                {t('aboutDetailAfter')}
+              </p>
+            </div>
+
+            <blockquote
+              className="relative mt-9 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-500/[0.08] via-transparent to-violet-500/[0.08] p-6 md:p-8"
+              data-reveal="scale"
+            >
+              <span
+                aria-hidden="true"
+                className="display absolute -right-2 -top-6 select-none text-[7rem] leading-none text-white/[0.05]"
+              >
+                &rdquo;
+              </span>
+              <p className="relative h-section text-lg leading-snug text-white md:text-2xl">
+                {t('finishPrinciple')}
+              </p>
+              <footer className="mono mt-4 text-[9px] uppercase tracking-[0.24em] text-cyan-300/70">
+                {t('workingPrinciple')}
+              </footer>
+            </blockquote>
+
+            <div className="mt-10">
+              <h3 className="mono text-[10px] uppercase tracking-[0.26em] text-slate-500">
+                {t('whatIBring')}
+              </h3>
+              <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {strengths.map((strength, index) => (
+                  <li
+                    key={strength}
+                    data-reveal="up"
+                    data-reveal-delay={String(index * 0.05)}
+                    className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3"
+                  >
+                    <span className="mono mt-0.5 flex-none text-[9px] text-cyan-400/80">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-inter text-[12.5px] leading-relaxed text-slate-400">
+                      {t(strength)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-10">
+              <h3 className="mono text-[10px] uppercase tracking-[0.26em] text-slate-500">
+                {t('certificates')}
+              </h3>
+              <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {certs.map((cert, index) => (
+                  <li
+                    key={cert.label}
+                    data-reveal="up"
+                    data-reveal-delay={String(index * 0.04)}
+                    className="group flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3 transition-colors duration-300 hover:border-cyan-400/40"
+                  >
+                    <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-cyan-400/25 bg-cyan-400/10 text-[12px] text-cyan-300 transition-colors duration-300 group-hover:text-white">
+                      <i className={cert.icon} aria-hidden="true" />
+                    </span>
+                    <span className="font-inter text-[12.5px] leading-snug text-slate-400">
+                      {t(cert.label)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

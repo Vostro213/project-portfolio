@@ -22,6 +22,9 @@ npm-debug.log*
 # Misc
 *.local
 
+# Local diagnostics / screenshots
+.shots/
+
 # Windows
 desktop.ini
 Thumbs.db

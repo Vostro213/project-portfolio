@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { matchEntry } from '../lib/chatEngine'
+import { usePreferences } from '../lib/preferencesContext.js'
 
 const knowledge = [
   {
@@ -8,7 +9,7 @@ const knowledge = [
     suggestions: ['Tell me about Solo Life', 'What tests has he written?', 'How to contact him?'],
   },
   {
-    keywords: ['who', 'introduce', 'about', 'yourself', 'saim', 'bio', 'summary'],
+    keywords: ['who', 'introduce', 'about me', 'yourself', 'saim', 'bio', 'summary'],
     a: "I'm Saim Ishak, a full-stack developer from Sidi Bel Abbès, Algeria. I build native desktop applications and web systems, and I'm open to remote work or relocation for the right role.",
     suggestions: ['Show me the projects', 'What is his stack?', 'Where is he based?'],
   },
@@ -104,25 +105,23 @@ const fallback = {
   suggestions: ['Tell me about Solo Life', 'What tests has he written?', 'How do you contact him?'],
 }
 
-const opener = {
-  from: 'bot',
-  text: "Hi! I'm Saim's portfolio assistant — a rule-based matcher, not a language model. Ask me about his projects, his stack, his testing, or how to reach him 👋",
-}
-
 const starters = ['Tell me about Solo Life', 'What tests has he written?', 'How do you contact him?']
 
 export default function ChatBot() {
+  const { t } = usePreferences()
+  const openerText = t('chatIntro')
   const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState([opener])
+  const [messages, setMessages] = useState([])
   const [suggestions, setSuggestions] = useState(starters)
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
-  const endRef = useRef(null)
+  const chatBodyRef = useRef(null)
   const inputRef = useRef(null)
   const timers = useRef([])
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const chatBody = chatBodyRef.current
+    if (chatBody) chatBody.scrollTop = chatBody.scrollHeight
   }, [messages, typing])
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
@@ -138,7 +137,10 @@ export default function ChatBot() {
     const text = raw.trim()
     if (!text || typing) return
 
-    setMessages(prev => [...prev, { from: 'user', text }])
+    setMessages(prev => [
+      ...(prev.length ? prev : [{ from: 'bot', text: openerText }]),
+      { from: 'user', text },
+    ])
     setInput('')
     setTyping(true)
 
@@ -164,25 +166,25 @@ export default function ChatBot() {
         className={`chat-toggle ${open ? 'open' : ''}`}
         onClick={() => {
           setOpen(p => {
-            if (!p) setTimeout(() => inputRef.current?.focus(), 260)
+            if (!p) setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 260)
             return !p
           })
         }}
-        title="Chat with me"
-        aria-label={open ? 'Close chat' : 'Open chat'}
+        title={open ? t('closeChat') : t('openChat')}
+        aria-label={open ? t('closeChat') : t('openChat')}
         aria-expanded={open}
       >
         <i className={`fas ${open ? 'fa-times' : 'fa-comment-dots'}`}></i>
       </button>
 
-      <div className={`chat-panel ${open ? 'open' : ''}`} role="dialog" aria-label="Portfolio assistant">
+      <div className={`chat-panel ${open ? 'open' : ''}`} role="dialog" aria-label={t('chatName')}>
         <div className="chat-header">
-          <i className="fas fa-robot"></i> Ask about Saim
+          <i className="fas fa-robot"></i> {t('chatName')}
           <span className="chat-dot" title="Online"></span>
         </div>
 
-        <div className="chat-body">
-          {messages.map((m, i) => (
+        <div className="chat-body" ref={chatBodyRef}>
+          {(messages.length ? messages : [{ from: 'bot', text: openerText }]).map((m, i) => (
             <div key={i} className={`chat-msg ${m.from}`}>
               {m.from === 'bot' && <div className="chat-avatar"><i className="fas fa-robot"></i></div>}
               <div className="chat-bubble">{m.text}</div>
@@ -198,7 +200,6 @@ export default function ChatBot() {
             </div>
           )}
 
-          <div ref={endRef} />
         </div>
 
         <div className="chat-quick">
@@ -215,8 +216,8 @@ export default function ChatBot() {
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask something..."
-            aria-label="Your question"
+            placeholder={t('yourMessage')}
+            aria-label={t('yourMessage')}
             maxLength={200}
           />
           <button onClick={() => handleSend(input)} disabled={typing || !input.trim()} aria-label="Send">
