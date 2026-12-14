@@ -32,6 +32,9 @@ const cases = [
     ],
     gallery: [],
     link: null,
+    liveUrl: null,
+    usageProof: null,
+    proofVideo: null,
   },
   {
     tag: 'Business Software',
@@ -58,6 +61,9 @@ const cases = [
     ],
     gallery: [],
     link: null,
+    liveUrl: null,
+    usageProof: null,
+    proofVideo: null,
   },
   {
     tag: 'Web Application',
@@ -86,6 +92,9 @@ const cases = [
       { img: 'cours3.png', caption: 'User profile, uploads and login/logout' },
     ],
     link: null,
+    liveUrl: null,
+    usageProof: null,
+    proofVideo: null,
   },
 ]
 
@@ -101,7 +110,7 @@ function initialsOf(title) {
 function ViewProject({ item, t }) {
   const inner = (
     <>
-      <span>{t('viewProject')}</span>
+      <span>{t('viewCase')}</span>
       <i aria-hidden="true" className="fas fa-arrow-right text-[10px]" />
     </>
   )
@@ -123,7 +132,7 @@ function ViewProject({ item, t }) {
   return (
     <span
       aria-disabled="true"
-      title={t('sourcePrivate')}
+      title={`${t('proofSource')} — ${t('proofSlotReserved')}`}
       className="btn-pill cursor-not-allowed opacity-55"
     >
       {inner}
@@ -134,6 +143,7 @@ function ViewProject({ item, t }) {
 function ProjectVisual({ item, number, onOpen, t }) {
   const gallery = item.gallery ?? []
   const hasGallery = gallery.length > 0
+  const hasVideo = Boolean(item.proofVideo)
 
   return (
     <div className="project-visual" data-reveal="scale">
@@ -166,8 +176,13 @@ function ProjectVisual({ item, number, onOpen, t }) {
               {item.tag}
             </span>
             <span className="mono text-[8px] uppercase tracking-[0.2em] text-slate-600">
-              {t('screenshotsOnRequest')}
+              {t('mediaSlotReady')}
             </span>
+            <div className="proof-thumbs" aria-hidden="true">
+              <span>01 · UI</span>
+              <span>02 · FLOW</span>
+              <span>03 · DEMO</span>
+            </div>
           </div>
         )}
 
@@ -186,7 +201,11 @@ function ProjectVisual({ item, number, onOpen, t }) {
             {item.title}
           </span>
           <span className="mono text-[8px] uppercase tracking-[0.16em] text-slate-500">
-            {hasGallery ? `${gallery.length} · ${t('screenshots')}` : t('nativeDesktopBuild')}
+            {hasGallery
+              ? `${gallery.length} · ${t('screenshots')}`
+              : hasVideo
+                ? `DEMO · ${t('proofLinkLive')}`
+                : t('mediaSlotReady')}
           </span>
         </div>
       </div>
@@ -214,6 +233,98 @@ function ProjectVisual({ item, number, onOpen, t }) {
           ))}
         </div>
       )}
+
+      {hasVideo && (
+        <video
+          controls
+          preload="metadata"
+          src={asset(item.proofVideo)}
+          aria-label={`${item.title} — ${t('proofLive')}`}
+          className="proof-video mt-3"
+        />
+      )}
+    </div>
+  )
+}
+
+function ProofRow({ item, t }) {
+  const gallery = item.gallery ?? []
+  const slots = [
+    {
+      key: 'media',
+      icon: 'fa-images',
+      label: t('proofMedia'),
+      value: gallery.length
+        ? `${gallery.length} · ${t('screenshots')}`
+        : item.proofVideo
+          ? t('proofLinkLive')
+          : t('proofSlotReserved'),
+      ready: gallery.length > 0 || Boolean(item.proofVideo),
+    },
+    {
+      key: 'source',
+      icon: 'fa-code',
+      label: t('proofSource'),
+      value: item.link ? t('proofLinkLive') : t('proofSlotReserved'),
+      href: item.link,
+      ready: Boolean(item.link),
+    },
+    {
+      key: 'live',
+      icon: 'fa-globe',
+      label: t('proofLive'),
+      value: item.liveUrl
+        ? t('proofLinkLive')
+        : item.tag === 'Web Application'
+          ? t('proofSlotReserved')
+          : t('proofNotApplicable'),
+      href: item.liveUrl,
+      ready: Boolean(item.liveUrl),
+    },
+    {
+      key: 'usage',
+      icon: 'fa-chart-line',
+      label: t('proofUsage'),
+      value: item.usageProof ?? t('proofSlotReserved'),
+      ready: Boolean(item.usageProof),
+    },
+  ]
+
+  return (
+    <div data-reveal className="proof-row">
+      <span className="proof-row__eyebrow mono">{t('proofEyebrow')}</span>
+      <div className="proof-row__grid">
+        {slots.map(slot => {
+          const content = (
+            <>
+              <i aria-hidden="true" className={`fas ${slot.icon} proof-slot__icon`} />
+              <span className="proof-slot__text">
+                <span className="proof-slot__label mono">{slot.label}</span>
+                <span className="proof-slot__value">{slot.value}</span>
+              </span>
+              {slot.href && (
+                <i aria-hidden="true" className="fas fa-arrow-up-right proof-slot__arrow" />
+              )}
+            </>
+          )
+
+          return slot.href ? (
+            <a
+              key={slot.key}
+              href={slot.href}
+              target="_blank"
+              rel="noreferrer"
+              className={`proof-slot ${slot.ready ? 'is-ready' : ''}`}
+            >
+              {content}
+            </a>
+          ) : (
+            <div key={slot.key} className={`proof-slot ${slot.ready ? 'is-ready' : ''}`}>
+              {content}
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }
@@ -276,6 +387,8 @@ function ProjectChapter({ item, index, onOpen, t }) {
           ))}
         </div>
 
+        <ProofRow item={item} t={t} />
+
         <ul data-reveal className="mt-8 space-y-2.5">
           {item.highlights.map(highlight => (
             <li
@@ -303,8 +416,20 @@ function ProjectChapter({ item, index, onOpen, t }) {
           </p>
         </div>
 
-        <div data-reveal className="mt-7">
+        <div data-reveal className="mt-7 flex flex-wrap gap-3">
           <ViewProject item={item} t={t} />
+          {item.liveUrl && (
+            <a
+              href={item.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-magnetic="0.16"
+              className="btn-pill"
+            >
+              <span>{t('proofLive')}</span>
+              <i aria-hidden="true" className="fas fa-arrow-up-right text-[10px]" />
+            </a>
+          )}
         </div>
       </div>
     </article>
@@ -458,9 +583,8 @@ export default function Projects() {
           ))}
         </div>
 
-        <p className="mono mt-12 text-center text-[9px] uppercase leading-relaxed tracking-[0.16em] text-slate-600">
-          Screenshots and installers available on request · source repositories private pending
-          cleanup
+        <p className="mono mx-auto mt-12 max-w-3xl text-center text-[9px] uppercase leading-relaxed tracking-[0.16em] text-slate-600">
+          {t('proofNote')}
         </p>
       </div>
 

@@ -67,6 +67,28 @@ export default function SiteHeader({ contactPage = false }) {
           SAIM ISHAK<span>.</span>
         </button>
 
+        <div className="lang-quick" aria-label={t('language')}>
+          <button
+            type="button"
+            className={language === 'en' ? 'is-active' : undefined}
+            aria-pressed={language === 'en'}
+            onClick={() => setLanguage('en')}
+          >
+            EN
+          </button>
+          <span aria-hidden="true">/</span>
+          <button
+            type="button"
+            lang="ar"
+            dir="rtl"
+            className={language === 'ar' ? 'is-active' : undefined}
+            aria-pressed={language === 'ar'}
+            onClick={() => setLanguage('ar')}
+          >
+            ع
+          </button>
+        </div>
+
         <button
           type="button"
           className={`site-menu-toggle ${menuOpen ? 'is-open' : ''}`}
