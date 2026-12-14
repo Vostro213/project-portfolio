@@ -24,6 +24,7 @@ npm-debug.log*
 
 # Local diagnostics / screenshots
 .shots/
+screenshots/
 
 # Windows
 desktop.ini
